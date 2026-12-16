@@ -61,16 +61,31 @@
   .todo{border:1.5px dashed var(--accent);border-radius:20px;padding:26px;text-align:center;background:transparent}
   .todo h3{font-size:18px}
   .todo p{color:var(--muted);font-size:15px;margin-block-start:6px}
+  #prog{position:fixed;inset-block-start:0;inset-inline-start:0;height:3px;width:0;background:var(--accent);z-index:60;transition:width .1s linear}
+  .band{overflow:hidden;border-block:1px solid var(--line);padding-block:14px;background:var(--soft)}
+  .band-in{white-space:nowrap;font-family:'Almarai',sans-serif;font-weight:800;font-size:clamp(18px,3vw,26px);
+    color:var(--muted);animation:slide 26s linear infinite;display:inline-block;will-change:transform}
+  @keyframes slide{from{transform:translateX(0)}to{transform:translateX(50%)}}
+  .hero h1 span{display:inline-block;transform:translateY(110%);opacity:0;animation:up .9s cubic-bezier(.2,.8,.2,1) forwards}
+  @keyframes up{to{transform:none;opacity:1}}
   .rv{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
   .rv.in{opacity:1;transform:none}
   footer{padding-block:36px 44px;border-block-start:1px solid var(--line);color:var(--muted);font-size:14px}
   .foot{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
   .demo{position:fixed;inset-block-end:14px;inset-inline-start:14px;z-index:40;background:var(--ink);color:var(--bg);font-size:12.5px;padding:8px 13px;border-radius:999px;opacity:.9}
+  @media(max-width:759px){
+    .brand span:last-child{max-width:46vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px}
+    .hcall{padding:8px 12px;font-size:13px}
+    .seal{inset-block-start:2vh;inset-inline-start:-24vw;width:92vw}
+    .seal-num{font-size:clamp(40px,11vw,70px);opacity:.16;inset-block-end:auto;inset-block-start:12%;inset-inline-end:12%}
+    .demo{inset-block-end:10px;inset-inline-start:10px;font-size:11.5px}
+  }
   @media(min-width:760px){
     .facts{grid-template-columns:repeat(3,1fr)}
     .grid.two{grid-template-columns:1.1fr .9fr}
     .grid.three{grid-template-columns:repeat(3,1fr)}
-    .seal{inset-inline-start:auto;inset-inline-end:-8vw;inset-block-start:8vh}
+    .seal{inset-inline-start:auto;inset-inline-end:-8vw;inset-block-start:8vh;width:min(52vw,560px)}
+    .seal-num{opacity:.22}
     .hero{padding-block:140px 60px}
   }
   @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}}
@@ -78,22 +93,23 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Restaurant","name":"Toskanini Restaurant and Cafe","address":{"@type":"PostalAddress","streetAddress":"طريق خرسيت الجديد، طنطا","addressLocality":"طنطا"},"telephone":"+201025177036","geo":{"@type":"GeoCoordinates","latitude":30.8179677,"longitude":30.9915602}}</script>
 </head>
 <body>
+<div id="prog"></div>
 <header id="hd"><div class="wrap bar">
   <div class="brand"><span class="mark">T</span><span>Toskanini Restaurant and Cafe</span></div>
-  <a class="hcall" href="tel:+201025177036">+201025177036</a>
+  <a class="hcall" dir="ltr" href="tel:+201025177036">+201025177036</a>
 </div></header>
 
 <div class="hero">
   <div class="seal" id="seal"><span class="seal-num">T</span></div>
   <div class="wrap">
     <span class="chip"><i class="dot"></i>مطعم · طنطا</span>
-    <h1>Toskanini Restaurant and Cafe</h1>
+    <h1><span style="animation-delay:0ms">Toskanini</span> <span style="animation-delay:70ms">Restaurant</span> <span style="animation-delay:140ms">and</span> <span style="animation-delay:210ms">Cafe</span></h1>
     <p class="lead">مطعم في طنطا — طريق خرسيت الجديد، طنطا.</p>
     <div class="actions">
       <a class="btn primary" href="https://wa.me/201025177036?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A7%D9%84%D8%B5%D9%81%D8%AD%D8%A9%20%D9%88%D8%AD%D8%A7%D8%A8%D8%A8%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1" target="_blank" rel="noopener">اطلب على واتساب</a>
       <a class="btn ghost" href="#place">مكاننا على الخريطة</a>
     </div>
-    <div class="facts"><div><small>التليفون</small><b>+201025177036</b></div><div><small>المواعيد</small><b>يوميًا حسب الجدول</b></div><div><small>العنوان</small><b>طريق خرسيت الجديد، طنطا</b></div></div>
+    <div class="facts"><div><small>التليفون</small><b dir="ltr">+201025177036</b></div><div><small>المواعيد</small><b>يوميًا حسب الجدول</b></div><div><small>العنوان</small><b>طريق خرسيت الجديد، طنطا</b></div></div>
   </div>
 </div>
 
@@ -105,11 +121,13 @@
   </div>
 </div></section>
 
+<div class="band" aria-hidden="true"><div class="band-in">Toskanini Restaurant and Cafe · مطعم · طنطا &nbsp;·&nbsp; Toskanini Restaurant and Cafe · مطعم · طنطا &nbsp;·&nbsp; Toskanini Restaurant and Cafe · مطعم · طنطا &nbsp;·&nbsp; Toskanini Restaurant and Cafe · مطعم · طنطا</div></div>
+
 <section id="place"><div class="wrap">
   <div class="rv"><span class="kicker">مكاننا</span><h2>طريق خرسيت الجديد، طنطا</h2></div>
   <div class="mapbox rv"><iframe src="https://www.openstreetmap.org/export/embed.html?bbox=30.9855602%2C30.8139677%2C30.9975602%2C30.821967700000002&amp;layer=mapnik&amp;marker=30.8179677%2C30.9915602" loading="lazy" title="خريطة الموقع"></iframe></div>
   <div class="grid three" style="margin-block-start:16px">
-    <div class="card rv"><h3>اتصل بينا</h3><p><a href="tel:+201025177036">+201025177036</a></p></div>
+    <div class="card rv"><h3>اتصل بينا</h3><p><a dir="ltr" href="tel:+201025177036">+201025177036</a></p></div>
     <div class="card rv"><h3>واتساب</h3><p><a href="https://wa.me/201025177036" target="_blank" rel="noopener">ابعتلنا رسالة</a></p></div>
     <div class="card rv"><h3>على جوجل ماب</h3><p><a href="https://www.google.com/maps/search/?api=1&amp;query=30.8179677,30.9915602" target="_blank" rel="noopener">افتح الموقع</a></p></div>
   </div>
@@ -134,6 +152,8 @@
   function apply(){
     raf=null; var y=window.scrollY;
     if(hd) hd.classList.toggle('on', y>30);
+    var pg=document.getElementById('prog');
+    if(pg){var h=document.documentElement.scrollHeight-window.innerHeight; pg.style.width=(h>0?(y/h*100):0)+'%';}
     if(seal && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
       var p=Math.min(y/700,1.2);
       seal.style.transform='translate3d(0,'+(y*0.12)+'px,0) rotate('+(p*18)+'deg) scale('+(1+p*0.06)+')';
